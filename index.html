@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Матери!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comfortaa', cursive;
+            background: #fce4ec;
+            color: #4a4a4a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #start-screen {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .start-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Comfortaa', cursive;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(216, 27, 96, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px rgba(216, 27, 96, 0.5);
+        }
+
+        #main-content {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-in-out;
+            padding: 20px 0;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            color: #d81b60;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.2);
+        }
+
+        .elements-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .element {
+            width: 80px;
+            height: 100px;
+            border: 3px solid #d81b60;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .element .symbol {
+            font-size: 2em;
+            font-weight: bold;
+            color: #d81b60;
+        }
+
+        .element .name {
+            font-size: 0.65em;
+            color: #666;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .element:hover {
+            transform: translateY(-10px) rotate(5deg);
+            box-shadow: 0 15px 25px rgba(216, 27, 96, 0.3);
+            background: #fdf2f6;
+        }
+
+        #photo-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #photo-modal img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: zoomIn 0.5s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .big-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: center;
+            margin: 30px 0;
+            padding: 0 10px;
+            color: #333;
+        }
+
+        .highlight {
+            color: #d81b60;
+            font-weight: bold;
+        }
+
+        .final-text {
+            font-size: 2em;
+            font-weight: bold;
+            color: #d81b60;
+            text-align: center;
+            margin-bottom: 40px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-screen">
+        <button class="start-btn" onclick="startExperience()">Начать ✨</button>
+    </div>
+
+    <div id="main-content">
+        <h1>Для самой лучшей мамы</h1>
+        
+        <div class="elements-container">
+            <div class="element" onclick="showPhoto('photo1.jpg')">
+                <div class="symbol">Mo</div>
+                <div class="name">Молибден</div>
+            </div>
+            <div class="element" onclick="showPhoto('photo2.jpg')">
+                <div class="symbol">Th</div>
+                <div class="name">Торий</div>
+            </div>
+            <div class="element" onclick="showPhoto('photo3.jpg')">
+                <div class="symbol">Er</div>
+                <div class="name">Эрбий</div>
+            </div>
+        </div>
+
+        <p class="big-text">
+            Мама, ты — <span class="highlight">самый важный элемент</span> в моей жизни. 
+            Твоя красота не измеряется формулами, а твоя доброта — это катализатор 
+            моего счастья. Спасибо за каждый день, за твою любовь и безграничное терпение.
+        </p>
+
+        <div class="final-text">Мама, ты самая лучшая! ❤️</div>
+    </div>
+
+    <div id="photo-modal" onclick="closePhoto()">
+        <span class="close-btn">&times;</span>
+        <img id="modal-img" src="" alt="Фото мамы">
+    </div>
+
+    <script>
+        function startExperience() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'flex';
+        }
+
+        function showPhoto(src) {
+            document.getElementById('photo-modal').style.display = 'flex';
+            document.getElementById('modal-img').src = src;
+        }
+
+        function closePhoto() {
+            document.getElementById('photo-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
